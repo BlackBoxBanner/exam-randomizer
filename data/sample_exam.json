@@ -1,0 +1,101 @@
+{
+  "name": "Biology Midterm",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is the powerhouse of the cell?",
+      "images": [
+        "c2FtcGxlLXF1ZXN0aW9uLWltYWdl"
+      ],
+      "choices": [
+        {
+          "choice": "Mitochondrion",
+          "correct": true,
+          "images": [
+            "c2FtcGxlLWNob2ljZS1pbWFnZQ=="
+          ]
+        },
+        {
+          "choice": "Ribosome",
+          "correct": false
+        },
+        {
+          "choice": "Golgi apparatus",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "Which molecule carries genetic information?",
+      "choices": [
+        {
+          "choice": "DNA",
+          "correct": true
+        },
+        {
+          "choice": "ATP",
+          "correct": false
+        },
+        {
+          "choice": "Glucose",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "What is the process by which plants make food?",
+      "choices": [
+        {
+          "choice": "Photosynthesis",
+          "correct": true
+        },
+        {
+          "choice": "Respiration",
+          "correct": false
+        },
+        {
+          "choice": "Fermentation",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "Which blood cells are primarily responsible for oxygen transport?",
+      "choices": [
+        {
+          "choice": "Red blood cells",
+          "correct": true
+        },
+        {
+          "choice": "White blood cells",
+          "correct": false
+        },
+        {
+          "choice": "Platelets",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": "What is the basic unit of life?",
+      "choices": [
+        {
+          "choice": "Cell",
+          "correct": true
+        },
+        {
+          "choice": "Atom",
+          "correct": false
+        },
+        {
+          "choice": "Molecule",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}
