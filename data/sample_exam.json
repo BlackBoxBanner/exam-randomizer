@@ -28,14 +28,23 @@
     {
       "id": "q2",
       "question": "Which molecule carries genetic information?",
+      "images": [
+        "aW1hZ2UtcTI="
+      ],
       "choices": [
         {
           "choice": "DNA",
-          "correct": true
+          "correct": true,
+          "images": [
+            "aW1hZ2UtY2hvaWNlLWRuYQ=="
+          ]
         },
         {
           "choice": "ATP",
-          "correct": false
+          "correct": false,
+          "images": [
+            "aW1hZ2UtY2hvaWNlLWF0cA=="
+          ]
         },
         {
           "choice": "Glucose",
@@ -46,10 +55,17 @@
     {
       "id": "q3",
       "question": "What is the process by which plants make food?",
+      "images": [
+        "aW1hZ2UtcTMtMQ==",
+        "aW1hZ2UtcTMtMg=="
+      ],
       "choices": [
         {
           "choice": "Photosynthesis",
-          "correct": true
+          "correct": true,
+          "images": [
+            "aW1hZ2UtY2hvaWNlLXBob3Rvc3ludGhlc2lz"
+          ]
         },
         {
           "choice": "Respiration",
@@ -67,7 +83,10 @@
       "choices": [
         {
           "choice": "Red blood cells",
-          "correct": true
+          "correct": true,
+          "images": [
+            "aW1hZ2UtY2hvaWNlLXJiYw=="
+          ]
         },
         {
           "choice": "White blood cells",
