@@ -1,0 +1,406 @@
+{
+  "$schema": "./$schema.json",
+  "name": "IVAO Tower Control Management (TH)",
+  "questions": [
+    {
+      "id": "th_q01",
+      "question": "หน้าที่หลักของผู้ควบคุมหอบังคับการบิน (TWR) คืออะไร?",
+      "choices": [
+        { "choice": "จัดการรันเวย์ที่ใช้งานและวงจรการจราจรสนามบินให้ปลอดภัยและมีประสิทธิภาพ", "correct": true },
+        { "choice": "แยกอากาศยานเฉพาะในน่านฟ้าระดับสูง", "correct": false },
+        { "choice": "อนุมัติแผนการบินทั้งหมดใน FIR", "correct": false },
+        { "choice": "ตรวจสอบสมุดบำรุงรักษาอากาศยาน", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q02",
+      "question": "หากไม่มีผู้ควบคุมภาคพื้น (GND) โดยเฉพาะ TWR อาจต้องควบคุมอะไรด้วย?",
+      "choices": [
+        { "choice": "เฉพาะ IFR ที่อยู่ไฟนอล", "correct": false },
+        { "choice": "การเคลื่อนที่บนพื้นที่ขับเคลื่อน (manoeuvring area)", "correct": true },
+        { "choice": "เฉพาะอากาศยานเหนือ FL100", "correct": false },
+        { "choice": "เฉพาะ VFR transit", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q03",
+      "question": "เมื่อมีหลายตำแหน่งควบคุมในเขตควบคุมเดียวกัน ต้องทำอย่างไร?",
+      "choices": [
+        { "choice": "แต่ละตำแหน่งทำงานแยกโดยไม่ต้องประสาน", "correct": false },
+        { "choice": "ต้องประสานการจราจรเพื่อไม่ให้เกิดความขัดแย้ง", "correct": true },
+        { "choice": "ให้ APP ประสานการใช้รันเวย์ทั้งหมด", "correct": false },
+        { "choice": "ประสานเฉพาะเมื่ออากาศเลว", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q04",
+      "question": "คำว่า 'runway in use' หมายถึงอะไร?",
+      "choices": [
+        { "choice": "รันเวย์ที่เปิดไฟกลางคืน", "correct": false },
+        { "choice": "รันเวย์ที่เหมาะสมที่สุดกับเที่ยวบินที่คาดว่าจะขึ้น-ลง", "correct": true },
+        { "choice": "รันเวย์สำรองฉุกเฉินเท่านั้น", "correct": false },
+        { "choice": "รันเวย์ที่ยาวที่สุดเสมอ", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q05",
+      "question": "โดยปกติอากาศยานควรขึ้น-ลงอย่างไร?",
+      "choices": [
+        { "choice": "ตามลมท้ายเพื่อประหยัดเวลา", "correct": false },
+        { "choice": "ต้านลม เว้นแต่เหตุผลด้านความปลอดภัย/สภาพแวดล้อมทำให้ทิศอื่นเหมาะกว่า", "correct": true },
+        { "choice": "ตามรันเวย์ที่นักบินชอบ", "correct": false },
+        { "choice": "เฉพาะรันเวย์ที่มี ILS", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q06",
+      "question": "ข้อใดเป็นปัจจัยเลือก runway in use ที่ถูกต้อง?",
+      "choices": [
+        { "choice": "อายุงานนักบิน", "correct": false },
+        { "choice": "ทิศและความเร็วลมผิวพื้น", "correct": true },
+        { "choice": "ส่วนแบ่งตลาดสายการบิน", "correct": false },
+        { "choice": "ราคาน้ำมันสนามบินปลายทาง", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q07",
+      "question": "เมื่อมีการเปลี่ยน active runway, TWR ต้องทำอะไร?",
+      "choices": [
+        { "choice": "รอ ACC อนุมัติก่อนแจ้งใคร", "correct": false },
+        { "choice": "แจ้งหน่วยข้างเคียงและปรับปรุง ATIS", "correct": true },
+        { "choice": "ปิดรันเวย์อื่น 30 นาที", "correct": false },
+        { "choice": "โอนจราจรทั้งหมดให้ APP", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q08",
+      "question": "นักบินสามารถปฏิเสธรันเวย์ที่เสนอเพราะเหตุผลลดเสียงได้เมื่อใด?",
+      "choices": [
+        { "choice": "เมื่อ ATIS เกิน 30 นาที", "correct": false },
+        { "choice": "เมื่อมีข้อกังวลด้านความปลอดภัย", "correct": true },
+        { "choice": "เมื่อรันเวย์ยาวเกินไป", "correct": false },
+        { "choice": "เมื่อความถี่ภาคพื้นยุ่ง", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q09",
+      "question": "การลดเสียง (noise abatement) ไม่ควรเป็นปัจจัยชี้ขาดเลือกรันเวย์เมื่อใด?",
+      "choices": [
+        { "choice": "เมื่อลมขวางรวมกระโชกเกิน 15 นอต", "correct": true },
+        { "choice": "เมื่อไม่มี SID", "correct": false },
+        { "choice": "เมื่อมีรันเวย์ขนาน 2 เส้น", "correct": false },
+        { "choice": "เมื่อทัศนวิสัยมากกว่า 10 กม.", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q10",
+      "question": "ในสภาวะลมอ่อน การเลือกรันเวย์อาจพิจารณาอะไรเพิ่ม?",
+      "choices": [
+        { "choice": "เฉพาะสภาพสีทารันเวย์", "correct": false },
+        { "choice": "ความพร้อมของ precision approach และข้อจำกัดการปฏิบัติการ", "correct": true },
+        { "choice": "ความสะดวกเวรของคอนโทรลเลอร์", "correct": false },
+        { "choice": "เป้าตรงเวลาของสายการบินเท่านั้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q11",
+      "question": "การเคลียร์ขาออกอาจต้องระบุข้อใด?",
+      "choices": [
+        { "choice": "ทิศทางหลังขึ้นและ heading ก่อนเข้าเส้นทางที่ได้รับอนุญาต", "correct": true },
+        { "choice": "เวลาเข้าประจำตำแหน่งลูกเรือ", "correct": false },
+        { "choice": "ความถี่บริษัท", "correct": false },
+        { "choice": "เส้นทางรถภาคพื้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q12",
+      "question": "หากมี standard departure clearance ตกลงร่วมกันไว้แล้ว ปกติ TWR จะ:",
+      "choices": [
+        { "choice": "ขออนุมัติ APP ทุกลำ", "correct": false },
+        { "choice": "ออก standard clearance ได้โดยไม่ต้องประสาน APP/ACC ล่วงหน้า", "correct": true },
+        { "choice": "ให้ GND ออกเคลียร์รันเวย์แทน", "correct": false },
+        { "choice": "แจ้งข้อมูลด้วยวาจาโดยไม่ต้องเคลียร์", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q13",
+      "question": "APP ควรได้รับข้อมูลเรื่องใดตลอดเวลา?",
+      "choices": [
+        { "choice": "เฉพาะเวลา taxi โดยประมาณ", "correct": false },
+        { "choice": "ลำดับขาออกและรันเวย์ที่จะใช้", "correct": true },
+        { "choice": "เวลาพักคอนโทรลเลอร์", "correct": false },
+        { "choice": "จำนวนผู้โดยสาร", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q14",
+      "question": "การออกคำสั่ง/เคลียร์ที่ตำแหน่งสำคัญของอากาศยานควรทำอย่างไร?",
+      "choices": [
+        { "choice": "รอให้นักบินเรียกทุกครั้งก่อน", "correct": false },
+        { "choice": "ออกล่วงหน้าโดยไม่ต้องรอการเรียก เมื่อเหมาะสม", "correct": true },
+        { "choice": "ออกเฉพาะตอนอยู่ไฟนอล", "correct": false },
+        { "choice": "ออกเฉพาะ IFR", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q15",
+      "question": "การแยกระยะใน traffic circuit ต้องเพียงพอเพื่ออะไร?",
+      "choices": [
+        { "choice": "ให้เกิด spacing ที่เหมาะสมระหว่างขาเข้าและขาออก", "correct": true },
+        { "choice": "ทำให้ทุกลำดีเลย์เท่ากัน", "correct": false },
+        { "choice": "หลีกเลี่ยงการให้ traffic info", "correct": false },
+        { "choice": "บังคับให้ลง full stop เท่านั้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q16",
+      "question": "อากาศยานที่ทำ instrument approach โดยปกติจะถูกเคลียร์ให้:",
+      "choices": [
+        { "choice": "overhead แล้วเข้าดาวน์วินด์", "correct": false },
+        { "choice": "ลงตรง (straight-in) เว้นแต่ต้อง visual manoeuvring", "correct": true },
+        { "choice": "circle ไปลง opposite runway อัตโนมัติ", "correct": false },
+        { "choice": "hold ที่ FAF เป็นค่าเริ่มต้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q17",
+      "question": "ตามปกติใครมีสิทธิก่อนบนรันเวย์เดียวกัน/ตัดกัน?",
+      "choices": [
+        { "choice": "อากาศยานที่กำลังลงหรืออยู่ช่วงสุดท้ายของการเข้าใกล้ลงจอด", "correct": true },
+        { "choice": "ลำที่ขอสตาร์ทก่อน", "correct": false },
+        { "choice": "ลำที่เร็วที่สุด", "correct": false },
+        { "choice": "ลำที่ยื่นแผนล่าสุด", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q18",
+      "question": "ปกติลำดับเคลียร์ขาออกเป็นอย่างไร?",
+      "choices": [
+        { "choice": "ย้อนลำดับจากความพร้อม", "correct": false },
+        { "choice": "ตามลำดับที่พร้อมขึ้นบิน", "correct": true },
+        { "choice": "ตามน้ำหนัก MTOW เท่านั้น", "correct": false },
+        { "choice": "ตามตัวอักษร callsign เท่านั้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q19",
+      "question": "โดยปกติไม่ควรให้เริ่มวิ่งขึ้นจนกว่าลำก่อนหน้า:",
+      "choices": [
+        { "choice": "ถึง 3000 ฟุต AGL", "correct": false },
+        { "choice": "พ้นปลายรันเวย์หรือเริ่มเลี้ยวแล้ว (หรือเครื่องลงก่อนหน้าพ้นรันเวย์)", "correct": true },
+        { "choice": "เช็คอินกับ APP", "correct": false },
+        { "choice": "ผ่าน 10 ไมล์ทะเล", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q20",
+      "question": "เพื่อลดความเข้าใจคลาดเคลื่อน คำสั่ง cleared for take-off ควรมี:",
+      "choices": [
+        { "choice": "ชื่อนักบิน", "correct": false },
+        { "choice": "หมายเลขรันเวย์ (runway designator)", "correct": true },
+        { "choice": "QNH ซ้ำสองครั้ง", "correct": false },
+        { "choice": "STAR ที่คาดหมาย", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q21",
+      "question": "หากนักบินไม่สามารถปฏิบัติตาม 'immediate take-off' ได้ทันที ต้องทำอย่างไร?",
+      "choices": [
+        { "choice": "ค่อยๆ วิ่งเข้ารันเวย์แล้วรอเอง", "correct": false },
+        { "choice": "ปฏิเสธหรือแจ้งคอนโทรลเลอร์ทันที", "correct": true },
+        { "choice": "เปลี่ยนความถี่แล้วขอใหม่", "correct": false },
+        { "choice": "นิ่งเงียบรอคำสั่งถัดไป", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q22",
+      "question": "โดยปกติอากาศยานขาลงไม่ควรข้าม threshold จนกว่าลำขาออกก่อนหน้าจะ:",
+      "choices": [
+        { "choice": "ได้รับ climb clearance", "correct": false },
+        { "choice": "พ้นปลายรันเวย์/เริ่มเลี้ยว หรือเครื่องลงก่อนหน้าพ้นรันเวย์", "correct": true },
+        { "choice": "ถึง 1500 ฟุต AGL", "correct": false },
+        { "choice": "ติดต่อ DEP แล้ว", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q23",
+      "question": "เครื่องบินประเภท Heavy ไม่ควรถูกขอให้:",
+      "choices": [
+        { "choice": "hold short หลังลงจอด", "correct": false },
+        { "choice": "ลงจอดเลยจุด touchdown zone", "correct": true },
+        { "choice": "ออกทาง taxiway ที่กำหนด", "correct": false },
+        { "choice": "เร่งการออกจากรันเวย์", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q24",
+      "question": "Reduced runway separation ใน IVAO โดยทั่วไปเป็นอย่างไร?",
+      "choices": [
+        { "choice": "บังคับใช้ทุกสนามบินที่มีหอบังคับการ", "correct": false },
+        { "choice": "ไม่ใช้ เว้นแต่มีขั้นตอนท้องถิ่นของ division เผยแพร่ไว้", "correct": true },
+        { "choice": "ใช้เฉพาะ VFR circuit", "correct": false },
+        { "choice": "ใช้ได้เมื่อ calm wind เท่านั้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q25",
+      "question": "เงื่อนไขทัศนวิสัยขั้นต่ำของ reduced runway separation คือ:",
+      "choices": [
+        { "choice": "อย่างน้อย 5000 เมตร", "correct": true },
+        { "choice": "อย่างน้อย 1500 เมตร", "correct": false },
+        { "choice": "อย่างน้อย 1900 เมตร", "correct": false },
+        { "choice": "ไม่มีเงื่อนไขทัศนวิสัย", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q26",
+      "question": "หาก TWR ไม่สามารถยืนยันว่าเครื่องบินพ้นรันเวย์แล้ว ควร:",
+      "choices": [
+        { "choice": "ถือว่าพ้นเองหลัง 30 วินาที", "correct": false },
+        { "choice": "ขอรายงานเมื่อทั้งลำพ้น runway holding position แล้ว", "correct": true },
+        { "choice": "ให้ลำถัดไป line up ทันที", "correct": false },
+        { "choice": "โอนความถี่ไป APP ก่อน", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q27",
+      "question": "เมื่อสั่งระงับ VFR operations แล้ว TWR ต้อง:",
+      "choices": [
+        { "choice": "hold ขาออก VFR ทั้งหมด", "correct": true },
+        { "choice": "แปลง VFR เป็น IFR อัตโนมัติ", "correct": false },
+        { "choice": "ปิดความถี่หอบังคับการ", "correct": false },
+        { "choice": "อนุญาต SVFR อัตโนมัติ", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q28",
+      "question": "ข้อมูล essential local traffic ต้องส่งเมื่อใด?",
+      "choices": [
+        { "choice": "เฉพาะเมื่อถูกขอ", "correct": false },
+        { "choice": "ต้องส่งโดยไม่ล่าช้าให้กับเครื่องที่เกี่ยวข้อง", "correct": true },
+        { "choice": "เฉพาะเวลากลางวัน", "correct": false },
+        { "choice": "เฉพาะ IFR", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q29",
+      "question": "ห้ามออก line-up clearance เมื่อ IFR อยู่ไฟนอลใกล้กว่า:",
+      "choices": [
+        { "choice": "ประมาณ 5 ถึง 6 NM", "correct": true },
+        { "choice": "มากกว่า 12 NM", "correct": false },
+        { "choice": "เฉพาะเมื่อสูงกว่า 3000 ฟุต", "correct": false },
+        { "choice": "เฉพาะเมื่อขอ visual approach", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q30",
+      "question": "ห้ามออก take-off clearance เมื่อ:",
+      "choices": [
+        { "choice": "มีอากาศยานอีกลำได้รับ landing clearance บนรันเวย์นั้นแล้ว", "correct": true },
+        { "choice": "ลมแปรปรวน 3 นอต", "correct": false },
+        { "choice": "นักบินขอใช้ full length", "correct": false },
+        { "choice": "QNH เปลี่ยน 1 hPa", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q31",
+      "question": "กรณีรันเวย์ near-parallel ที่ห่างกันน้อยกว่า 760 เมตร:",
+      "choices": [
+        { "choice": "ให้ขึ้น-ลงพร้อมกันได้", "correct": false },
+        { "choice": "ใช้กฎเหมือนรันเวย์เดียว จึงห้าม simultaneous operations", "correct": true },
+        { "choice": "อนุญาตพร้อมกันเฉพาะขาออก", "correct": false },
+        { "choice": "อนุญาตพร้อมกันเฉพาะขาเข้า", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q32",
+      "question": "ในการปฏิบัติจริง มักโอนขาออกหลังขึ้นบินที่ระดับประมาณเท่าไร?",
+      "choices": [
+        { "choice": "ประมาณ 1000 ฟุต AGL และหลังผ่าน threshold", "correct": true },
+        { "choice": "ทันทีที่ล้อพ้นพื้น", "correct": false },
+        { "choice": "เฉพาะเมื่อถึงขอบเขต CTR", "correct": false },
+        { "choice": "เมื่อถึงระดับ cruise", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q33",
+      "question": "โดยแนวทาง TWR ไม่ควรถือ IFR arrivals บนไฟนอลแกนเดียวกันเกินประมาณกี่ลำ?",
+      "choices": [
+        { "choice": "1 ลำ", "correct": false },
+        { "choice": "3 ลำ", "correct": true },
+        { "choice": "5 ลำ", "correct": false },
+        { "choice": "ไม่จำกัด", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q34",
+      "question": "minimum separation บน final approach axis โดยปกติคือ:",
+      "choices": [
+        { "choice": "2 NM", "correct": false },
+        { "choice": "3 NM (หรือ 2.5 NM เมื่อ reduced ใช้ได้)", "correct": true },
+        { "choice": "4 NM เสมอ", "correct": false },
+        { "choice": "6 NM เสมอ", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q35",
+      "question": "การจำกัดความเร็วเพื่อคุม separation ของ IFR arrivals ควรระบุเป็น:",
+      "choices": [
+        { "choice": "Mach แบบทศนิยม", "correct": false },
+        { "choice": "IAS ค่าเต็ม เช่น 160KT, 180KT", "correct": true },
+        { "choice": "Groundspeed เท่านั้น", "correct": false },
+        { "choice": "อัตราร่อนเท่านั้น", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q36",
+      "question": "ห้ามออก landing clearance หาก:",
+      "choices": [
+        { "choice": "รันเวย์ยังถูกใช้งาน/มีสิ่งกีดขวาง", "correct": true },
+        { "choice": "ลมขวาง 6 นอต", "correct": false },
+        { "choice": "APP โอนเร็วเกินไป", "correct": false },
+        { "choice": "เป็นเครื่อง medium", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q37",
+      "question": "ถ้าเครื่องกำลังเข้าใกล้ threshold ประมาณ 2 NM และรันเวย์ยังไม่ว่าง TWR ต้อง:",
+      "choices": [
+        { "choice": "รอให้นักบินถามก่อน", "correct": false },
+        { "choice": "สั่ง go-around เว้นแต่นักบินแจ้งไปแล้ว", "correct": true },
+        { "choice": "ปล่อยให้ลงตามดุลยพินิจนักบิน", "correct": false },
+        { "choice": "โอนให้ GND ทันที", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q38",
+      "question": "เมื่อพบ runway incursion หลังออก clearance แล้ว TWR ควร:",
+      "choices": [
+        { "choice": "ยกเลิก take-off หรือสั่ง go-around พร้อมแจ้งตำแหน่งอันตราย", "correct": true },
+        { "choice": "รอหน่วยงานสนามบินสั่งเท่านั้น", "correct": false },
+        { "choice": "คง clearance เดิมต่อไป", "correct": false },
+        { "choice": "ให้ทุกลำไป UNICOM", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q39",
+      "question": "ใน Class A airspace เที่ยวบิน VFR:",
+      "choices": [
+        { "choice": "บินได้เสมอถ้ามี traffic information", "correct": false },
+        { "choice": "ห้ามโดยเด็ดขาด ยกเว้นข้อยกเว้นที่ประกาศไว้", "correct": true },
+        { "choice": "บินได้เฉพาะกลางวัน", "correct": false },
+        { "choice": "บินได้ถ้ามี TCAS", "correct": false }
+      ]
+    },
+    {
+      "id": "th_q40",
+      "question": "สำหรับการแยกด้วย traffic information ของ VFR สิ่งยืนยันสำคัญที่สุดคือ:",
+      "choices": [
+        { "choice": "นักบินตอบรับลำดับการลงจอด", "correct": false },
+        { "choice": "การยืนยันชัดเจนจากนักบินว่าเห็น traffic ที่เกี่ยวข้อง", "correct": true },
+        { "choice": "คอนโทรลเลอร์เห็นบนเรดาร์อย่างเดียว", "correct": false },
+        { "choice": "การกำหนด squawk อัตโนมัติ", "correct": false }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,12 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Number of variants to generate.",
     )
+    parser.add_argument(
+        "--output-dir",
+        dest="output_dir",
+        default="output/exam_variants",
+        help="Directory for generated variants JSON (default: output/exam_variants).",
+    )
     return parser
 
 

@@ -4,18 +4,15 @@ import json
 from pathlib import Path
 
 from src.models import VariantOutput
+from src.path_utils import safe_path_component
 
 
-def _safe_file_component(value: str) -> str:
-    return "".join(ch if ch.isalnum() or ch in ("-", "_") else "_" for ch in value.strip()).strip("_")
-
-
-def output_path_for_exam(exam_name: str, output_dir: str = "output") -> Path:
-    safe_exam_name = _safe_file_component(exam_name) or "exam"
+def output_path_for_exam(exam_name: str, output_dir: str = "output/exam_variants") -> Path:
+    safe_exam_name = safe_path_component(exam_name, default="exam")
     return Path(output_dir) / f"{safe_exam_name}_variants.json"
 
 
-def write_variants(output: VariantOutput, output_dir: str = "output") -> Path:
+def write_variants(output: VariantOutput, output_dir: str = "output/exam_variants") -> Path:
     out_path = output_path_for_exam(output.name, output_dir=output_dir)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 

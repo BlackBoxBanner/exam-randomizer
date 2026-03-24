@@ -63,7 +63,7 @@ def test_cli_end_to_end_writes_output(tmp_path: Path) -> None:
         exit_code = main(["--set", str(input_path), "--question", "2", "--variant", "2"])
         assert exit_code == 0
 
-        output_file = tmp_path / "output" / "CLI_Exam_variants.json"
+        output_file = tmp_path / "output" / "exam_variants" / "CLI_Exam_variants.json"
         assert output_file.exists()
 
         payload = json.loads(output_file.read_text(encoding="utf-8"))

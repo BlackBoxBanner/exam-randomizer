@@ -19,7 +19,7 @@ def main(argv: list[str] | None = None) -> int:
             question_per_variant=args.question,
             variant_count=args.variant,
         )
-        out_path = write_variants(output)
+        out_path = write_variants(output, output_dir=args.output_dir)
     except (ValidationError, FileNotFoundError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1

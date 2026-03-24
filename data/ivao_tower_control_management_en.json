@@ -1,0 +1,406 @@
+{
+  "$schema": "./$schema.json",
+  "name": "IVAO Tower Control Management (EN)",
+  "questions": [
+    {
+      "id": "en_q01",
+      "question": "What is the TWR controller's main responsibility?",
+      "choices": [
+        { "choice": "Managing active runways and the aerodrome traffic circuit safely and efficiently", "correct": true },
+        { "choice": "Providing en-route separation in upper airspace only", "correct": false },
+        { "choice": "Approving all flight plans in the FIR", "correct": false },
+        { "choice": "Maintaining aircraft technical records", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q02",
+      "question": "Which traffic may be under TWR control when no dedicated GND controller exists?",
+      "choices": [
+        { "choice": "Only IFR arrivals on final", "correct": false },
+        { "choice": "Ground operations on the manoeuvring area", "correct": true },
+        { "choice": "Only aircraft above FL100", "correct": false },
+        { "choice": "Only VFR transit traffic", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q03",
+      "question": "When multiple tower positions share a control zone, what is required?",
+      "choices": [
+        { "choice": "Each controller works independently without coordination", "correct": false },
+        { "choice": "Traffic must be coordinated to avoid conflicts", "correct": true },
+        { "choice": "Only APP coordinates runway usage", "correct": false },
+        { "choice": "Coordination is optional in good weather", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q04",
+      "question": "What does 'runway in use' refer to?",
+      "choices": [
+        { "choice": "Any runway currently lit at night", "correct": false },
+        { "choice": "Runway(s) considered most suitable for expected arrivals/departures", "correct": true },
+        { "choice": "Runway reserved only for emergencies", "correct": false },
+        { "choice": "The longest runway regardless of wind", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q05",
+      "question": "Normally, aircraft should take off and land:",
+      "choices": [
+        { "choice": "With a tailwind to reduce time", "correct": false },
+        { "choice": "Into the wind unless other factors make another direction preferable", "correct": true },
+        { "choice": "On any runway selected by pilot preference", "correct": false },
+        { "choice": "Only on instrument runways", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q06",
+      "question": "Which is a valid runway selection factor for TWR?",
+      "choices": [
+        { "choice": "Pilot seniority", "correct": false },
+        { "choice": "Surface wind direction and speed", "correct": true },
+        { "choice": "Airline market share", "correct": false },
+        { "choice": "Fuel price at destination", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q07",
+      "question": "If active runway changes, TWR must:",
+      "choices": [
+        { "choice": "Wait for ACC approval before notifying anyone", "correct": false },
+        { "choice": "Warn adjacent controllers and update ATIS", "correct": true },
+        { "choice": "Close all other runways for 30 minutes", "correct": false },
+        { "choice": "Transfer all traffic to APP", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q08",
+      "question": "A pilot may refuse a runway offered for noise-preferential reasons when:",
+      "choices": [
+        { "choice": "ATIS was issued more than 30 minutes ago", "correct": false },
+        { "choice": "There is a safety concern", "correct": true },
+        { "choice": "The runway is longer than preferred", "correct": false },
+        { "choice": "Ground frequency is busy", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q09",
+      "question": "Noise abatement should NOT determine runway nomination when:",
+      "choices": [
+        { "choice": "Crosswind component including gusts exceeds 15 kt", "correct": true },
+        { "choice": "There is no published SID", "correct": false },
+        { "choice": "Airport has two parallel runways", "correct": false },
+        { "choice": "Visibility exceeds 10 km", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q10",
+      "question": "In light wind conditions, runway choice may consider:",
+      "choices": [
+        { "choice": "Only runway paint condition", "correct": false },
+        { "choice": "Precision approach availability and operational constraints", "correct": true },
+        { "choice": "Controller shift preference", "correct": false },
+        { "choice": "Airline on-time target only", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q11",
+      "question": "For departures, clearances may include:",
+      "choices": [
+        { "choice": "Direction of take-off turn and heading before cleared track", "correct": true },
+        { "choice": "Cabin crew report time", "correct": false },
+        { "choice": "Company dispatch frequency", "correct": false },
+        { "choice": "Ground vehicle route", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q12",
+      "question": "When standard departure clearances are pre-agreed, TWR normally:",
+      "choices": [
+        { "choice": "Requests APP approval for each aircraft", "correct": false },
+        { "choice": "Issues standard clearance without prior APP/ACC coordination", "correct": true },
+        { "choice": "Delegates all departures to GND", "correct": false },
+        { "choice": "Uses only voice advisories without clearances", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q13",
+      "question": "APP should be kept informed of:",
+      "choices": [
+        { "choice": "Only estimated taxi times", "correct": false },
+        { "choice": "Departure sequence and runway to be used", "correct": true },
+        { "choice": "Controller lunch breaks", "correct": false },
+        { "choice": "Aircraft cabin load", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q14",
+      "question": "Clearances should ideally be issued at designated aircraft positions:",
+      "choices": [
+        { "choice": "Only after pilot requests each one", "correct": false },
+        { "choice": "Without waiting for aircraft to initiate the call, where applicable", "correct": true },
+        { "choice": "Only when aircraft are already on final", "correct": false },
+        { "choice": "Only for IFR traffic", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q15",
+      "question": "In traffic circuit control, sufficient separation is needed to:",
+      "choices": [
+        { "choice": "Allow spacing of arriving and departing aircraft", "correct": true },
+        { "choice": "Guarantee equal delay for all aircraft", "correct": false },
+        { "choice": "Avoid issuing traffic information", "correct": false },
+        { "choice": "Force all traffic to full-stop only", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q16",
+      "question": "An arriving aircraft on instrument approach is normally cleared to:",
+      "choices": [
+        { "choice": "Join overhead and enter downwind", "correct": false },
+        { "choice": "Land straight-in unless visual manoeuvring is required", "correct": true },
+        { "choice": "Circle to opposite runway automatically", "correct": false },
+        { "choice": "Hold at FAF by default", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q17",
+      "question": "Which aircraft normally has priority over departure from same/intersecting runway?",
+      "choices": [
+        { "choice": "Aircraft landing or in final stages of approach", "correct": true },
+        { "choice": "First aircraft to request start-up", "correct": false },
+        { "choice": "Fastest aircraft type", "correct": false },
+        { "choice": "Aircraft with newest flight plan", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q18",
+      "question": "Departures are normally cleared:",
+      "choices": [
+        { "choice": "In reverse order of readiness", "correct": false },
+        { "choice": "In the order aircraft are ready for take-off", "correct": true },
+        { "choice": "By aircraft maximum take-off weight only", "correct": false },
+        { "choice": "By call sign alphabetically only", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q19",
+      "question": "A normal take-off should not commence until preceding departure has:",
+      "choices": [
+        { "choice": "Reached 3000 ft AGL", "correct": false },
+        { "choice": "Crossed runway end or started a turn (or landing traffic clear)", "correct": true },
+        { "choice": "Checked in with APP", "correct": false },
+        { "choice": "Passed 10 NM", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q20",
+      "question": "To reduce misunderstanding, take-off clearance should include:",
+      "choices": [
+        { "choice": "Pilot name", "correct": false },
+        { "choice": "Runway designator", "correct": true },
+        { "choice": "QNH twice", "correct": false },
+        { "choice": "Expected STAR", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q21",
+      "question": "If a pilot cannot comply immediately with 'cleared for immediate take-off', the pilot must:",
+      "choices": [
+        { "choice": "Proceed slowly and depart when ready", "correct": false },
+        { "choice": "Decline or advise controller immediately", "correct": true },
+        { "choice": "Switch frequency and re-request", "correct": false },
+        { "choice": "Hold position without response", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q22",
+      "question": "A landing aircraft normally shall not cross threshold until preceding departure has:",
+      "choices": [
+        { "choice": "Received climb clearance", "correct": false },
+        { "choice": "Crossed runway end or started turn, or preceding landing aircraft clear", "correct": true },
+        { "choice": "Reached 1500 ft AGL", "correct": false },
+        { "choice": "Contacted DEP", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q23",
+      "question": "A heavy aircraft should NOT be requested to:",
+      "choices": [
+        { "choice": "Hold short of intersecting runway after landing", "correct": false },
+        { "choice": "Land beyond the touchdown zone", "correct": true },
+        { "choice": "Vacate at specified exit taxiway", "correct": false },
+        { "choice": "Expedite runway vacation", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q24",
+      "question": "Reduced runway separation in IVAO is generally:",
+      "choices": [
+        { "choice": "Always mandatory at controlled airports", "correct": false },
+        { "choice": "Not applicable unless published in local division procedures", "correct": true },
+        { "choice": "Allowed only for VFR circuits", "correct": false },
+        { "choice": "Used only when wind is calm", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q25",
+      "question": "For reduced runway separation, minimum visibility condition includes:",
+      "choices": [
+        { "choice": "At least 5000 m visibility", "correct": true },
+        { "choice": "At least 1500 m visibility", "correct": false },
+        { "choice": "At least 1900 m visibility", "correct": false },
+        { "choice": "No visibility requirement", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q26",
+      "question": "If TWR cannot confirm an aircraft has vacated runway, controller should:",
+      "choices": [
+        { "choice": "Assume runway is clear after 30 seconds", "correct": false },
+        { "choice": "Request report when entire aircraft is beyond holding position", "correct": true },
+        { "choice": "Issue immediate line-up to next departure", "correct": false },
+        { "choice": "Transfer aircraft to APP first", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q27",
+      "question": "When VFR operations are suspended, TWR shall:",
+      "choices": [
+        { "choice": "Hold all VFR departures", "correct": true },
+        { "choice": "Convert all VFR flights to IFR automatically", "correct": false },
+        { "choice": "Close tower frequency", "correct": false },
+        { "choice": "Permit unrestricted SVFR by default", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q28",
+      "question": "Essential local traffic information must be transmitted:",
+      "choices": [
+        { "choice": "Only on pilot request", "correct": false },
+        { "choice": "Without delay to concerned arriving/departing aircraft", "correct": true },
+        { "choice": "Only during day operations", "correct": false },
+        { "choice": "Only to IFR traffic", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q29",
+      "question": "A line-up clearance cannot be issued if an IFR aircraft is established on final:",
+      "choices": [
+        { "choice": "At less than about 5 to 6 NM", "correct": true },
+        { "choice": "At more than 12 NM", "correct": false },
+        { "choice": "Only when above 3000 ft", "correct": false },
+        { "choice": "Only when visual approach was requested", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q30",
+      "question": "Take-off clearance cannot be issued when:",
+      "choices": [
+        { "choice": "An aircraft already has a landing clearance on that runway", "correct": true },
+        { "choice": "Wind is variable by 3 kt", "correct": false },
+        { "choice": "The pilot requests full length", "correct": false },
+        { "choice": "QNH has changed by 1 hPa", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q31",
+      "question": "For near-parallel runways separated by less than 760 m:",
+      "choices": [
+        { "choice": "Simultaneous take-offs and landings are allowed", "correct": false },
+        { "choice": "Rules are like a single runway; simultaneous operations are forbidden", "correct": true },
+        { "choice": "Only departures may be simultaneous", "correct": false },
+        { "choice": "Only arrivals may be simultaneous", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q32",
+      "question": "In practice, departing traffic is usually transferred after take-off around:",
+      "choices": [
+        { "choice": "1000 ft AGL and after passing runway threshold", "correct": true },
+        { "choice": "Immediately at lift-off", "correct": false },
+        { "choice": "At the boundary of CTR only", "correct": false },
+        { "choice": "After reaching cruise level", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q33",
+      "question": "The TWR controller should handle on frequency no more than approximately how many IFR arrivals on final axis?",
+      "choices": [
+        { "choice": "1", "correct": false },
+        { "choice": "3", "correct": true },
+        { "choice": "5", "correct": false },
+        { "choice": "Unlimited", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q34",
+      "question": "Minimum separation on final approach axis is normally:",
+      "choices": [
+        { "choice": "2 NM", "correct": false },
+        { "choice": "3 NM (or 2.5 NM reduced when applicable)", "correct": true },
+        { "choice": "4 NM always", "correct": false },
+        { "choice": "6 NM always", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q35",
+      "question": "Speed restrictions used to maintain IFR arrival separation should be expressed in:",
+      "choices": [
+        { "choice": "Mach number with decimals", "correct": false },
+        { "choice": "IAS with rounded values (e.g., 160KT, 180KT)", "correct": true },
+        { "choice": "Groundspeed only", "correct": false },
+        { "choice": "Rate of descent only", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q36",
+      "question": "Landing clearance cannot be issued if:",
+      "choices": [
+        { "choice": "Runway is occupied", "correct": true },
+        { "choice": "Crosswind is 6 kt", "correct": false },
+        { "choice": "APP transferred aircraft early", "correct": false },
+        { "choice": "Aircraft is medium category", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q37",
+      "question": "If an aircraft is about 2 NM final and runway is not vacated, TWR must:",
+      "choices": [
+        { "choice": "Delay response until pilot asks", "correct": false },
+        { "choice": "Issue go-around clearance unless pilot already notified", "correct": true },
+        { "choice": "Allow landing at pilot discretion", "correct": false },
+        { "choice": "Transfer immediately to GND", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q38",
+      "question": "After detecting runway incursion after clearance issuance, TWR should:",
+      "choices": [
+        { "choice": "Cancel take-off or instruct go-around and inform location of hazard", "correct": true },
+        { "choice": "Wait for airport authority only", "correct": false },
+        { "choice": "Keep current clearances active", "correct": false },
+        { "choice": "Switch all traffic to UNICOM", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q39",
+      "question": "In Class A airspace, VFR flights are:",
+      "choices": [
+        { "choice": "Always allowed with traffic information", "correct": false },
+        { "choice": "Strictly forbidden except specific published exceptions", "correct": true },
+        { "choice": "Allowed only by day", "correct": false },
+        { "choice": "Allowed if aircraft has TCAS", "correct": false }
+      ]
+    },
+    {
+      "id": "en_q40",
+      "question": "For VFR traffic information separation, the key assurance is:",
+      "choices": [
+        { "choice": "Pilot accepts sequence number only", "correct": false },
+        { "choice": "Explicit pilot confirmation of traffic in sight", "correct": true },
+        { "choice": "Controller radar observation only", "correct": false },
+        { "choice": "Automatic transponder code assignment", "correct": false }
+      ]
+    }
+  ]
+}
