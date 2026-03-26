@@ -1,5 +1,5 @@
 pytest
 pylatex
-rich
 fpdf2
 Pillow
+simple-term-menu

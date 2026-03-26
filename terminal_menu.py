@@ -5,14 +5,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-from rich.console import Console
-from rich.panel import Panel
-from rich.prompt import Prompt
-from rich.table import Table
+LOCAL_PACKAGES = Path(__file__).resolve().parent / ".python_packages"
+if LOCAL_PACKAGES.is_dir():
+    sys.path.insert(0, str(LOCAL_PACKAGES))
+
+from simple_term_menu import TerminalMenu
 
 
 ROOT = Path(__file__).resolve().parent
-CONSOLE = Console()
 
 OUTPUT_ROOT = "output"
 EXAM_VARIANTS_DIR = f"{OUTPUT_ROOT}/exam_variants"
@@ -21,11 +21,16 @@ PDF_DIR = f"{OUTPUT_ROOT}/pdf"
 
 
 def _read_text(prompt: str, default: str | None = None) -> str:
-    if default is None:
-        value = Prompt.ask(prompt)
-    else:
-        value = Prompt.ask(prompt, default=default)
-    return value.strip()
+    suffix = ""
+    if default is not None:
+        suffix = f" [{default}]"
+    try:
+        value = input(f"{prompt}{suffix}: ").strip()
+    except EOFError:
+        value = ""
+    if value == "" and default is not None:
+        return default.strip()
+    return value
 
 
 def _normalize_path_for_cli(selected_path: str) -> str:
@@ -90,9 +95,8 @@ def _pick_path(prompt: str, default: str, path_kind: str, allowed_extensions: se
             entries = sorted(current_dir.iterdir(), key=lambda item: (item.is_file(), item.name.lower()))
         except OSError:
             entries = []
-        CONSOLE.print(Panel.fit(f"[bold]{prompt}[/bold]\nCurrent: [cyan]{current_dir}[/cyan]", border_style="green"))
 
-        options: list[tuple[str, Path | None, str]] = []
+        options: list[tuple[str, Path, str]] = []
         parent = current_dir.parent
         options.append(("..", parent if current_dir != parent else current_dir, "parent"))
         if path_kind in {"dir", "file_or_dir"}:
@@ -104,56 +108,36 @@ def _pick_path(prompt: str, default: str, path_kind: str, allowed_extensions: se
             elif path_kind in {"file", "file_or_dir"} and _path_matches_extensions(entry, allowed_extensions):
                 options.append((entry.name, entry, "file"))
 
-        if path_kind == "file" and not any(opt[2] == "file" for opt in options):
-            CONSOLE.print("[dim]No matching files in this folder. Go to .. or enter path manually.[/dim]")
+        options.append(("Enter path manually", current_dir, "manual"))
 
-        table = Table(show_header=True, header_style="bold magenta")
-        table.add_column("#", style="bold cyan", no_wrap=True)
-        table.add_column("Entry", style="white")
-        table.add_column("Type", style="dim")
-        for idx, (label, _, entry_type) in enumerate(options, start=1):
-            table.add_row(str(idx), label, entry_type)
-        CONSOLE.print(table)
+        title = f"{prompt}\nCurrent: {current_dir}\n(Use arrows, Enter to select, Esc/q to cancel)"
+        menu = TerminalMenu([label for (label, _, _) in options], title=title)
+        selected_index = menu.show()
 
-        manual_index = str(len(options) + 1)
-        CONSOLE.print(f"{manual_index}) Enter path manually")
-        choice = Prompt.ask("Choose entry", default="1")
-
-        if choice == manual_index:
-            return _read_text("Enter path", default)
-
-        if not choice.isdigit():
-            CONSOLE.print("[yellow]Please enter a number.[/yellow]\n")
-            continue
-
-        selected_index = int(choice) - 1
-        if selected_index < 0 or selected_index >= len(options):
-            CONSOLE.print("[yellow]Invalid selection.[/yellow]\n")
-            continue
+        if selected_index is None:
+            return default
 
         _, selected_path, selected_type = options[selected_index]
-        if selected_path is None:
-            CONSOLE.print("[yellow]Invalid selection.[/yellow]\n")
-            continue
 
         if selected_type in {"parent", "dir"}:
             current_dir = selected_path
-            CONSOLE.print()
             continue
         if selected_type == "select_dir":
             return _normalize_path_for_cli(str(selected_path))
         if selected_type == "file":
             return _normalize_path_for_cli(str(selected_path))
+        if selected_type == "manual":
+            return _read_text("Enter path", default)
 
 
 def _run_command(args: list[str]) -> None:
     command = " ".join(args)
-    CONSOLE.print(Panel.fit(f"[bold cyan]$ {command}[/bold cyan]", title="Running command"))
+    print(f"$ {command}")
     result = subprocess.run(args, cwd=ROOT, check=False)
     if result.returncode == 0:
-        CONSOLE.print(f"[bold green]Command completed successfully (exit code {result.returncode}).[/bold green]\n")
+        print(f"Command completed successfully (exit code {result.returncode}).\n")
     else:
-        CONSOLE.print(f"[bold red]Command failed (exit code {result.returncode}).[/bold red]\n")
+        print(f"Command failed (exit code {result.returncode}).\n")
 
 
 def _run_exam_generator() -> None:
@@ -251,48 +235,32 @@ def _run_tests() -> None:
     _run_command([sys.executable, "-m", "pytest"])
 
 
-def _render_menu(menu: dict[str, tuple[str, object]]) -> None:
-    table = Table(show_header=True, header_style="bold magenta", expand=False)
-    table.add_column("Option", style="bold cyan", no_wrap=True)
-    table.add_column("Action", style="white")
-
-    for key, (label, _) in menu.items():
-        table.add_row(key, label)
-
-    CONSOLE.print(Panel.fit(table, title="Exam Randomizer Menu", border_style="blue"))
-
-
 def main() -> int:
-    menu = {
-        "1": ("Generate random exam variants", _run_exam_generator),
-        "2": ("Convert variants JSON to LaTeX", _run_json_to_latex),
-        "3": ("Compile LaTeX to PDF", _run_compile_latex),
-        "4": ("Convert variants JSON to PDF (fpdf2)", _run_json_to_pdf_fpdf2),
-        "5": ("Run test suite", _run_tests),
-        "q": ("Quit", None),
-    }
+    menu_items: list[tuple[str, object | None]] = [
+        ("Generate random exam variants", _run_exam_generator),
+        ("Convert variants JSON to LaTeX", _run_json_to_latex),
+        ("Compile LaTeX to PDF", _run_compile_latex),
+        ("Convert variants JSON to PDF (fpdf2)", _run_json_to_pdf_fpdf2),
+        ("Run test suite", _run_tests),
+        ("Quit", None),
+    ]
 
     while True:
-        _render_menu(menu)
-        choice = Prompt.ask(
-            "Select an option",
-            choices=list(menu.keys()),
-            default="q",
-            show_choices=True,
-        ).strip().lower()
-        CONSOLE.print()
+        terminal_menu = TerminalMenu(
+            [label for (label, _) in menu_items],
+            title="Exam Randomizer Menu\n(Use arrows, Enter to select, Esc/q to quit)",
+        )
+        selected_index = terminal_menu.show()
+        print()
 
-        if choice == "q":
+        if selected_index is None:
             return 0
 
-        action = menu.get(choice)
-        if not action:
-            CONSOLE.print("[bold yellow]Invalid option.[/bold yellow]\n")
-            continue
-
-        _, handler = action
+        _, handler = menu_items[selected_index]
         if handler:
             handler()
+        else:
+            return 0
 
 
 if __name__ == "__main__":
