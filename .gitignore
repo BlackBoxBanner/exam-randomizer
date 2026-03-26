@@ -28,3 +28,5 @@ htmlcov/
 
 # Local output artifacts
 output/
+
+.python_packages/
