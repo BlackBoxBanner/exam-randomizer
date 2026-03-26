@@ -23,7 +23,7 @@ def resolve_pdf_output_base(
         return None
     out_dir = pdf_dir.resolve() / rel.parent
     out_dir.mkdir(parents=True, exist_ok=True)
-    return out_dir / rel.stem
+    return out_dir / f"tex_{rel.stem}"
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -99,11 +99,15 @@ def _compile_one(
     doc = Document()
     doc.dumps = lambda: tex_content  # type: ignore[method-assign]
 
-    output_without_ext = pdf_output_base if pdf_output_base is not None else tex_path.with_suffix("")
+    output_without_ext = (
+        pdf_output_base
+        if pdf_output_base is not None
+        else tex_path.with_name(f"tex_{tex_path.stem}").with_suffix("")
+    )
     doc.generate_pdf(
         filepath=str(output_without_ext),
         clean=True,
-        clean_tex=keep_tex,
+        clean_tex=not keep_tex,
         compiler=compiler,
         silent=not verbose,
     )

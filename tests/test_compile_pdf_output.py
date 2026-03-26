@@ -12,7 +12,7 @@ def test_resolve_pdf_mirrors_under_tex_root(tmp_path: Path) -> None:
     tex.parent.mkdir(parents=True)
     tex.write_text("\\documentclass{article}\\begin{document}x\\end{document}")
     base = resolve_pdf_output_base(tex, tex_root=tex_root, pdf_dir=pdf_dir)
-    assert base == pdf_dir / "MyExam" / "variant_1"
+    assert base == pdf_dir / "MyExam" / "tex_variant_1"
 
 
 def test_resolve_pdf_returns_none_when_tex_outside_root(tmp_path: Path) -> None:

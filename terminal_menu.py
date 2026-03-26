@@ -228,6 +228,25 @@ def _run_compile_latex() -> None:
     )
 
 
+def _run_json_to_pdf_fpdf2() -> None:
+    input_path = _pick_path(
+        "Select variants JSON file",
+        f"{EXAM_VARIANTS_DIR}/ivao_tower_control_management_en_variants.json",
+        "file",
+        allowed_extensions={".json"},
+    )
+    _run_command(
+        [
+            sys.executable,
+            "json_to_pdf_fpdf2.py",
+            "--input",
+            input_path,
+            "--output-dir",
+            OUTPUT_ROOT,
+        ]
+    )
+
+
 def _run_tests() -> None:
     _run_command([sys.executable, "-m", "pytest"])
 
@@ -248,7 +267,8 @@ def main() -> int:
         "1": ("Generate random exam variants", _run_exam_generator),
         "2": ("Convert variants JSON to LaTeX", _run_json_to_latex),
         "3": ("Compile LaTeX to PDF", _run_compile_latex),
-        "4": ("Run test suite", _run_tests),
+        "4": ("Convert variants JSON to PDF (fpdf2)", _run_json_to_pdf_fpdf2),
+        "5": ("Run test suite", _run_tests),
         "q": ("Quit", None),
     }
 

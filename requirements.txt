@@ -1,3 +1,5 @@
 pytest
 pylatex
 rich
+fpdf2
+Pillow
