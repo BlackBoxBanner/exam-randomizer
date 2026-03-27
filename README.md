@@ -29,7 +29,8 @@ Exam sets live under `data/`. Generated artifacts use this layout:
 | Exam set (input) | `data/<name>.json` |
 | Variants JSON | `output/exam_variants/<exam_name>_variants.json` |
 | LaTeX | `output/latex/<exam_name>/variant_*.tex` |
-| PDF | `output/pdf/<exam_name>/variant_*.pdf` |
+| PDF (from LaTeX compile) | `output/pdf/<exam_name>/variant_*.pdf` |
+| PDF (direct via fpdf2) | `output/pdf/<exam_name>/py_variant_*.pdf` |
 
 ```bash
 .venv/bin/python exam.py --set "data/ivao_tower_control_management_en.json" --question 3 --variant 2
@@ -167,6 +168,7 @@ Menu includes:
 - generate random exam variants
 - convert generated variants JSON to LaTeX
 - compile LaTeX to PDF
+- convert variants JSON directly to PDF (fpdf2)
 - run tests
 
 ## Convert variants JSON to LaTeX
@@ -221,3 +223,17 @@ Notes:
 
 - default compiler is `xelatex` (recommended for Thai)
 - defaults: `--tex-root output/latex`, `--pdf-dir output/pdf`
+
+## Convert variants JSON directly to PDF (fpdf2)
+
+If you want PDFs without generating `.tex` files first:
+
+```bash
+.venv/bin/python json_to_pdf_fpdf2.py --input output/exam_variants/Biology_Midterm_variants.json --output-dir output
+```
+
+Generated files are written to:
+
+- `output/pdf/<exam_name>/py_variant_1.pdf`
+- `output/pdf/<exam_name>/py_variant_2.pdf`
+- ...

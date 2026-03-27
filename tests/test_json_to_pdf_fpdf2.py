@@ -4,7 +4,13 @@ import json
 import os
 from pathlib import Path
 
+import pytest
+
 from json_to_pdf_fpdf2 import main
+
+# This CLI is optional in minimal environments; skip if deps are absent.
+pytest.importorskip("fpdf")
+pytest.importorskip("PIL")
 
 
 ONE_BY_ONE_PNG_BASE64 = (
