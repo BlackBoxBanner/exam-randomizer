@@ -16,7 +16,6 @@ ROOT = Path(__file__).resolve().parent
 
 OUTPUT_ROOT = "output"
 EXAM_VARIANTS_DIR = f"{OUTPUT_ROOT}/exam_variants"
-LATEX_DIR = f"{OUTPUT_ROOT}/latex"
 PDF_DIR = f"{OUTPUT_ROOT}/pdf"
 
 
@@ -54,7 +53,7 @@ def _resolve_initial_dir(default: str) -> Path:
     even when the file does not exist yet.
     """
     p = (ROOT / default).resolve()
-    if p.suffix.lower() in {".json", ".tex"}:
+    if p.suffix.lower() in {".json"}:
         return p.parent
     if p.is_file():
         return p.parent
@@ -169,49 +168,6 @@ def _run_exam_generator() -> None:
     )
 
 
-def _run_json_to_latex() -> None:
-    input_path = _pick_path(
-        "Select variants JSON file",
-        f"{EXAM_VARIANTS_DIR}/ivao_tower_control_management_en_variants.json",
-        "file",
-        allowed_extensions={".json"},
-    )
-    _run_command(
-        [
-            sys.executable,
-            "json_to_latex.py",
-            "--input",
-            input_path,
-            "--output-dir",
-            OUTPUT_ROOT,
-        ]
-    )
-
-
-def _run_compile_latex() -> None:
-    input_path = _pick_path(
-        "Select TeX file or folder",
-        LATEX_DIR,
-        "file_or_dir",
-        allowed_extensions={".tex"},
-    )
-    compiler = _read_text("Compiler", "xelatex")
-    _run_command(
-        [
-            sys.executable,
-            "compile_latex_pylatex.py",
-            "--input",
-            input_path,
-            "--compiler",
-            compiler,
-            "--tex-root",
-            LATEX_DIR,
-            "--pdf-dir",
-            PDF_DIR,
-        ]
-    )
-
-
 def _run_json_to_pdf_fpdf2() -> None:
     input_path = _pick_path(
         "Select variants JSON file",
@@ -238,8 +194,6 @@ def _run_tests() -> None:
 def main() -> int:
     menu_items: list[tuple[str, object | None]] = [
         ("Generate random exam variants", _run_exam_generator),
-        ("Convert variants JSON to LaTeX", _run_json_to_latex),
-        ("Compile LaTeX to PDF", _run_compile_latex),
         ("Convert variants JSON to PDF (fpdf2)", _run_json_to_pdf_fpdf2),
         ("Run test suite", _run_tests),
         ("Quit", None),

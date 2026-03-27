@@ -13,13 +13,13 @@ from src.path_utils import safe_path_component
 class PdfRenderOptions:
     font_dir: Path
     font_family: str = "THSarabun"
-    # LaTeX template uses 12pt article.
+    # Default body font size.
     font_size_pt: int = 12
-    # Approximate LaTeX \\section* / \\subsection* sizing.
+    # Heading sizes.
     title_size_pt: int = 18
     subtitle_size_pt: int = 14
     page_format: str = "A4"
-    # LaTeX template uses geometry margin=1in.
+    # Page margins (A4, millimeters).
     margin_mm: float = 25.4
     image_max_width_mm: float = 160.0
     image_max_height_mm: float = 90.0

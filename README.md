@@ -28,8 +28,6 @@ Exam sets live under `data/`. Generated artifacts use this layout:
 |------|------|
 | Exam set (input) | `data/<name>.json` |
 | Variants JSON | `output/exam_variants/<exam_name>_variants.json` |
-| LaTeX | `output/latex/<exam_name>/variant_*.tex` |
-| PDF (from LaTeX compile) | `output/pdf/<exam_name>/variant_*.pdf` |
 | PDF (direct via fpdf2) | `output/pdf/<exam_name>/py_variant_*.pdf` |
 
 ```bash
@@ -166,67 +164,12 @@ Use the interactive terminal menu to run common scripts:
 Menu includes:
 
 - generate random exam variants
-- convert generated variants JSON to LaTeX
-- compile LaTeX to PDF
 - convert variants JSON directly to PDF (fpdf2)
 - run tests
 
-## Convert variants JSON to LaTeX
-
-After generating variants JSON, convert each variant into a `.tex` file:
-
-```bash
-.venv/bin/python json_to_latex.py --input output/exam_variants/Biology_Midterm_variants.json
-```
-
-Default output root is `output` (no need to pick it in the menu). LaTeX is placed under `output/latex/<exam_name>/`.
-
-```bash
-.venv/bin/python json_to_latex.py --input output/exam_variants/Biology_Midterm_variants.json --output-dir output
-```
-
-Generated LaTeX files are written to:
-
-- `output/latex/<exam_name>/variant_1.tex`
-- `output/latex/<exam_name>/variant_2.tex`
-- ...
-
-### Thai/Unicode LaTeX note
-
-The generated `.tex` files are configured for Unicode and Thai text via `fontspec` + `polyglossia`.
-Thai text is set to use `font/THSarabun.ttf` (`THSarabun`).
-Compile with XeLaTeX (or LuaLaTeX), not `pdflatex`.
-
-Example:
-
-```bash
-xelatex output/latex/IVAO_Tower_Control_Management__TH/variant_1.tex
-```
-
-## Compile `.tex` to PDF with PyLaTeX
-
-You can compile existing `.tex` files (single file or folder) with:
-
-```bash
-.venv/bin/python compile_latex_pylatex.py --input output/latex/IVAO_Tower_Control_Management__TH --tex-root output/latex --pdf-dir output/pdf
-```
-
-Single file:
-
-```bash
-.venv/bin/python compile_latex_pylatex.py --input output/latex/IVAO_Tower_Control_Management__TH/variant_1.tex --tex-root output/latex --pdf-dir output/pdf
-```
-
-When `--input` is under `--tex-root`, PDFs are written under `--pdf-dir` with the same relative path (for example `output/pdf/<exam_name>/variant_1.pdf`). If the `.tex` path is not under `--tex-root`, the PDF is written next to the `.tex` file (previous behavior).
-
-Notes:
-
-- default compiler is `xelatex` (recommended for Thai)
-- defaults: `--tex-root output/latex`, `--pdf-dir output/pdf`
-
 ## Convert variants JSON directly to PDF (fpdf2)
 
-If you want PDFs without generating `.tex` files first:
+Generate PDFs directly from variants JSON:
 
 ```bash
 .venv/bin/python json_to_pdf_fpdf2.py --input output/exam_variants/Biology_Midterm_variants.json --output-dir output

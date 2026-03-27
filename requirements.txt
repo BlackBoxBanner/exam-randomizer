@@ -1,5 +1,4 @@
 pytest
-pylatex
 fpdf2
 Pillow
 simple-term-menu
