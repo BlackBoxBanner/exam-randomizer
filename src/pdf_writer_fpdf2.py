@@ -23,6 +23,11 @@ class PdfRenderOptions:
     margin_mm: float = 25.4
     image_max_width_mm: float = 160.0
     image_max_height_mm: float = 90.0
+    question_image_max_width_mm: float = 160.0
+    question_image_max_height_mm: float = 90.0
+    option_image_max_width_mm: float = 80.0
+    option_image_max_height_mm: float = 45.0
+    options_layout: str = "single_col"
 
 
 def output_dir_for_exam_pdf(exam_name: str, base_output_dir: str = "output") -> Path:
@@ -85,17 +90,219 @@ def _write_question(pdf: "FPDF", question: dict, index: int, opts: PdfRenderOpti
     pdf.multi_cell(0, 6, f"{index}. {question_text}")
     pdf.set_font(opts.font_family, "", opts.font_size_pt)
 
-    _write_images(pdf, question.get("images", []), opts)
+    _write_images(
+        pdf,
+        question.get("images", []),
+        opts,
+        max_width_mm=opts.question_image_max_width_mm,
+        max_height_mm=opts.question_image_max_height_mm,
+    )
 
     choices = question.get("choices", [])
+    if opts.options_layout == "two_col":
+        _write_choices_two_col(pdf, choices, opts)
+    else:
+        _write_choices_single_col(pdf, choices, opts)
+
+    pdf.ln(1.5)
+
+
+def _write_choices_single_col(pdf: "FPDF", choices: list[dict], opts: PdfRenderOptions) -> None:
     for choice_idx, choice in enumerate(choices):
         letter = chr(ord("A") + choice_idx)
         choice_text = str(choice.get("choice", "")).strip()
         pdf.set_x(opts.margin_mm + 6.0)
-        pdf.multi_cell(0, 6, f"({letter}) {choice_text}")
-        _write_images(pdf, choice.get("images", []), opts, indent_mm=8.0)
+        pdf.multi_cell(0, 6, f"({letter}) {choice_text}", align="L")
+        _write_images(
+            pdf,
+            choice.get("images", []),
+            opts,
+            indent_mm=8.0,
+            max_width_mm=opts.option_image_max_width_mm,
+            max_height_mm=opts.option_image_max_height_mm,
+        )
 
-    pdf.ln(1.5)
+
+def _estimate_choice_height(
+    pdf: "FPDF",
+    choice: dict,
+    letter: str,
+    opts: PdfRenderOptions,
+    col_width_mm: float,
+) -> float:
+    _ = letter
+    label_w_mm = 9.0
+    line_h_mm = 6.0
+    text_w = max(1.0, col_width_mm - label_w_mm)
+    text = str(choice.get("choice", "")).strip()
+    text_h = _count_wrapped_lines(pdf, text, text_w) * line_h_mm
+    text_block_h = max(line_h_mm, text_h)
+
+    images_h = 0.0
+    for w_px, h_px in _iter_image_dimensions(choice.get("images", [])):
+        aspect = h_px / w_px
+        w_mm = min(opts.option_image_max_width_mm, text_w)
+        h_mm = w_mm * aspect
+        if h_mm > opts.option_image_max_height_mm:
+            h_mm = opts.option_image_max_height_mm
+            w_mm = h_mm / aspect
+        images_h += h_mm + 2.0
+    return text_block_h + images_h
+
+
+def _write_choice_in_column(
+    pdf: "FPDF",
+    *,
+    x_mm: float,
+    y_mm: float,
+    col_w_mm: float,
+    letter: str,
+    choice: dict,
+    opts: PdfRenderOptions,
+) -> None:
+    label_w_mm = 9.0
+    line_h_mm = 6.0
+    text_x = x_mm + label_w_mm
+    text_w = max(1.0, col_w_mm - label_w_mm)
+
+    pdf.set_xy(x_mm, y_mm)
+    pdf.cell(label_w_mm, line_h_mm, f"({letter})")
+    pdf.set_xy(text_x, y_mm)
+    pdf.multi_cell(
+        text_w,
+        line_h_mm,
+        str(choice.get("choice", "")).strip(),
+        align="L",
+    )
+    _write_images(
+        pdf,
+        choice.get("images", []),
+        opts,
+        base_x_mm=text_x,
+        available_width_mm=text_w,
+        allow_page_break=False,
+        max_width_mm=opts.option_image_max_width_mm,
+        max_height_mm=opts.option_image_max_height_mm,
+    )
+
+
+def _write_choices_two_col(pdf: "FPDF", choices: list[dict], opts: PdfRenderOptions) -> None:
+    content_x = opts.margin_mm + 6.0
+    content_w = pdf.w - (opts.margin_mm * 2) - 6.0
+    gap_mm = 6.0
+    col_w = (content_w - gap_mm) / 2
+    left_x = content_x
+    right_x = left_x + col_w + gap_mm
+
+    i = 0
+    while i < len(choices):
+        left_idx = i
+        right_idx = i + 1
+        left_letter = chr(ord("A") + left_idx)
+        left_h = _estimate_choice_height(pdf, choices[left_idx], left_letter, opts, col_w)
+
+        right_h = 0.0
+        if right_idx < len(choices):
+            right_letter = chr(ord("A") + right_idx)
+            right_h = _estimate_choice_height(pdf, choices[right_idx], right_letter, opts, col_w)
+
+        row_h = max(left_h, right_h)
+        _maybe_add_page_break(pdf, row_h + 1.0)
+        row_top = pdf.get_y()
+
+        # Left column
+        _write_choice_in_column(
+            pdf,
+            x_mm=left_x,
+            y_mm=row_top,
+            col_w_mm=col_w,
+            letter=left_letter,
+            choice=choices[left_idx],
+            opts=opts,
+        )
+
+        # Right column
+        if right_idx < len(choices):
+            right_letter = chr(ord("A") + right_idx)
+            _write_choice_in_column(
+                pdf,
+                x_mm=right_x,
+                y_mm=row_top,
+                col_w_mm=col_w,
+                letter=right_letter,
+                choice=choices[right_idx],
+                opts=opts,
+            )
+
+        pdf.set_y(row_top + row_h + 1.0)
+        pdf.set_x(opts.margin_mm)
+        i += 2
+
+
+def _iter_image_dimensions(images_b64: list[str] | None):
+    if not images_b64:
+        return
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+
+    for image_b64 in images_b64:
+        if not isinstance(image_b64, str) or not image_b64.strip():
+            continue
+        try:
+            raw = base64.b64decode(image_b64, validate=True)
+        except Exception:
+            continue
+        try:
+            with Image.open(BytesIO(raw)) as img:
+                w_px, h_px = img.size
+        except Exception:
+            continue
+        if w_px > 0 and h_px > 0:
+            yield w_px, h_px
+
+
+def _count_wrapped_lines(pdf: "FPDF", text: str, width_mm: float) -> int:
+    if width_mm <= 0:
+        return 1
+    if not text:
+        return 1
+
+    # fpdf2 can return the exact wrapped lines used by multi_cell.
+    # Prefer this for accurate 2-column row-height calculation.
+    try:
+        split_lines = pdf.multi_cell(
+            w=width_mm,
+            h=6.0,
+            text=text,
+            dry_run=True,
+            output="LINES",
+            align="L",
+        )
+        if isinstance(split_lines, list) and split_lines:
+            return len(split_lines)
+    except Exception:
+        pass
+
+    # Fallback: character-based wrapping that works for languages
+    # without spaces (e.g., Thai) and mixed content.
+    lines = 0
+    for paragraph in str(text).splitlines() or [""]:
+        if not paragraph:
+            lines += 1
+            continue
+        current = ""
+        for ch in paragraph:
+            candidate = f"{current}{ch}"
+            if current and pdf.get_string_width(candidate) > width_mm:
+                lines += 1
+                current = ch
+            else:
+                current = candidate
+        if current:
+            lines += 1
+    return max(1, lines)
 
 
 def _write_images(
@@ -104,6 +311,11 @@ def _write_images(
     opts: PdfRenderOptions,
     *,
     indent_mm: float = 0.0,
+    base_x_mm: float | None = None,
+    available_width_mm: float | None = None,
+    allow_page_break: bool = True,
+    max_width_mm: float | None = None,
+    max_height_mm: float | None = None,
 ) -> None:
     if not images_b64:
         return
@@ -141,14 +353,23 @@ def _write_images(
                 continue
             aspect = h_px / w_px
 
-            w_mm = min(opts.image_max_width_mm, pdf.w - opts.margin_mm * 2 - indent_mm)
+            x_base = base_x_mm if base_x_mm is not None else opts.margin_mm + indent_mm
+            max_available_w = (
+                available_width_mm
+                if available_width_mm is not None
+                else (pdf.w - opts.margin_mm * 2 - indent_mm)
+            )
+            effective_max_w = opts.image_max_width_mm if max_width_mm is None else max_width_mm
+            effective_max_h = opts.image_max_height_mm if max_height_mm is None else max_height_mm
+            w_mm = min(effective_max_w, max_available_w)
             h_mm = w_mm * aspect
-            if h_mm > opts.image_max_height_mm:
-                h_mm = opts.image_max_height_mm
+            if h_mm > effective_max_h:
+                h_mm = effective_max_h
                 w_mm = h_mm / aspect
 
-            _maybe_add_page_break(pdf, h_mm + 4)
-            x = opts.margin_mm + indent_mm
+            if allow_page_break:
+                _maybe_add_page_break(pdf, h_mm + 4)
+            x = x_base + ((max_available_w - w_mm) / 2.0)
             y = pdf.get_y()
             pdf.image(str(tmp_path), x=x, y=y, w=w_mm, h=h_mm)
             pdf.set_y(y + h_mm + 2)

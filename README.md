@@ -175,6 +175,44 @@ Generate PDFs directly from variants JSON:
 .venv/bin/python json_to_pdf_fpdf2.py --input output/exam_variants/Biology_Midterm_variants.json --output-dir output
 ```
 
+You can control PDF rendering via a JSON settings file (default: `pdf_render_settings.json` in repo root):
+
+```json
+{
+  "image_max_width_mm": 130.0,
+  "image_max_height_mm": 75.0,
+  "question_image_max_width_mm": 130.0,
+  "question_image_max_height_mm": 75.0,
+  "option_image_max_width_mm": 70.0,
+  "option_image_max_height_mm": 40.0,
+  "options_layout": "single_col",
+  "font_dir": "font"
+}
+```
+
+Image size keys:
+
+- `image_max_width_mm`, `image_max_height_mm`: global fallback size.
+- `question_image_max_width_mm`, `question_image_max_height_mm`: question-image max size.
+- `option_image_max_width_mm`, `option_image_max_height_mm`: choice-image max size.
+
+`options_layout` supports:
+
+- `single_col`: choices render one item per line (default)
+- `two_col`: choices render in two columns
+
+Example using a custom settings path:
+
+```bash
+.venv/bin/python json_to_pdf_fpdf2.py --input output/exam_variants/Biology_Midterm_variants.json --settings-file pdf_render_settings.json
+```
+
+Override settings via CLI (CLI values take precedence over settings file):
+
+```bash
+.venv/bin/python json_to_pdf_fpdf2.py --input output/exam_variants/Biology_Midterm_variants.json --options-layout two_col --image-max-width-mm 140 --image-max-height-mm 80
+```
+
 Generated files are written to:
 
 - `output/pdf/<exam_name>/py_variant_1.pdf`

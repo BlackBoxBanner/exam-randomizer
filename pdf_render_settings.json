@@ -1,0 +1,10 @@
+{
+  "image_max_width_mm": 130.0,
+  "image_max_height_mm": 75.0,
+  "question_image_max_width_mm": 130.0,
+  "question_image_max_height_mm": 75.0,
+  "option_image_max_width_mm": 70.0,
+  "option_image_max_height_mm": 40.0,
+  "options_layout": "two_col",
+  "font_dir": "font"
+}
